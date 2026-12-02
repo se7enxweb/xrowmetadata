@@ -4,5 +4,5 @@
  */
 
 input[data-maxlength].warn {
-    border: 2px solid yellow;
+    border: 2px solid var(--a4-warn, #92400e);
 }
