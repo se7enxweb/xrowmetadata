@@ -3,6 +3,11 @@
 All notable changes to xrowmetadata from 1.4.30 on. Earlier releases are described on
 <https://github.com/se7enxweb/xrowmetadata/releases>.
 
+## 1.4.32 (2026-12-02)
+
+- Updated: The maxlength warning of the edit forms takes the admin warning colour token instead of yellow (pull request
+  #16 by ekke).
+
 ## 1.4.30 (2026-11-14)
 
 - Updated: Pull request #14 (Marco-JAC) is merged: the settings files close their PHP comment (`<?php /* ... */ ?>`), so
