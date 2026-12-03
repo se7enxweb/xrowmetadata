@@ -171,4 +171,4 @@ the kernel gives its help classes the attribute that way when it creates them.
 
 Send email to service [at] xrow [dot] de
 
-
+**Official status:** Officially Supported for Exponential 6.

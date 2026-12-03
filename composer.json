@@ -30,6 +30,7 @@
         "netgen/xrowmetadata": "3.0.2"
     },
     "extra": {
+        "exponential": { "status": "supported" },
         "exponential-extension-name": "xrowmetadata",
         "ezpublish-legacy-extension-name": "xrowmetadata"
     }
