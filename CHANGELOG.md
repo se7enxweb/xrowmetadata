@@ -3,6 +3,15 @@
 All notable changes to xrowmetadata from 1.4.30 on. Earlier releases are described on
 <https://github.com/se7enxweb/xrowmetadata/releases>.
 
+## 1.4.34 (2026-12-05)
+
+- Added: The feature set `meta` of the Exponential API contract (`classes/api/xrowmetadataapioperations.php`,
+  [doc/meta-api.md](doc/meta-api.md), German [doc/meta-api.ger-DE.md](doc/meta-api.ger-DE.md)): `meta.page`, the meta
+  title, description, keywords, canonical address, the Open Graph / Twitter card values as the head prints them
+  (`xrowMetadataShare::forNode()`) and the license, over REST and GraphQL, on kernels with the operation catalogue. Public,
+  off until a siteaccess sets `[ApiOperationSettings] EnabledSetList[]=meta`. Test:
+  `tests/xrowmetadata_api_operations_test.php`.
+
 ## 1.4.32 (2026-12-02)
 
 - Updated: The maxlength warning of the edit forms takes the admin warning colour token instead of yellow (pull request

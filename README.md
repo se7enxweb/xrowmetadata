@@ -138,7 +138,9 @@ title, description and image (`[ShareSettings]` in `xrowmetadata.ini`).
 Sources, tokens, per-class sections, image rules, the default image, including
 the template in a design and overriding one value for one page are in
 [doc/share.md](doc/share.md). In admin4 the tab "Share preview" shows both link
-cards and their warnings (see [doc/share.md](doc/share.md)).
+cards and their warnings (see [doc/share.md](doc/share.md)). Headless front ends read the same values, with the meta
+title, description, keywords and license, through the feature set `meta` of the Exponential API contract
+([doc/meta-api.md](doc/meta-api.md)).
 
 # Packages and installers
 
