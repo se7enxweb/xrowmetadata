@@ -51,6 +51,23 @@ metaCheck( $page['keywords'] === array( 'lamp', 'light' ), 'empty keywords dropp
 metaCheck( $page['canonicalUrl'] === 'https://www.example.com/lamp' && $page['share']['siteName'] === 'Example' && $page['share']['image']['width'] === 1200, 'the share card' );
 metaCheck( $page['license'] === array( 'id' => 'cc-by-4.0', 'name' => 'CC BY 4.0', 'url' => 'https://creativecommons.org/licenses/by/4.0/', 'source' => 'class' ), 'the license with its source' );
 $bare = xrowMetaDataApiOperations::shape( 2, 'Home', array(), array( 'image' => array( 'url' => '' ) ), false );
+$withCanonical = xrowMetaDataApiOperations::shape( 57, 'Lamp', array(), $share, false, 'https://www.example.com/products/lamp' );
+metaCheck( $withCanonical['canonicalUrl'] === 'https://www.example.com/products/lamp' && $withCanonical['share']['url'] === 'https://www.example.com/lamp',
+           'canonicalUrl and share.url (og:url) are separate values' );
+
+// The canonical address comes from SiteURL like the head's <link rel="canonical">, never from the request host.
+$_SERVER['HTTP_HOST'] = 'evil.example.net';
+$_SERVER['SERVER_NAME'] = 'evil.example.net';
+$_SERVER['HTTP_X_FORWARDED_HOST'] = 'evil.example.net';
+metaCheck( xrowMetaDataApiOperations::canonicalUrl( '', 'products/lamp', 'www.example.com' ) === 'https://www.example.com/products/lamp',
+           'a spoofed Host header does not change canonicalUrl' );
+metaCheck( xrowMetaDataApiOperations::canonicalUrl( '', '', 'www.example.com' ) === 'https://www.example.com/', 'the front page: https://<SiteURL>/' );
+metaCheck( xrowMetaDataApiOperations::canonicalUrl( '', '/products/lamp', 'https://www.example.com/' ) === 'https://www.example.com/products/lamp',
+           'a scheme or a trailing slash in SiteURL is not doubled' );
+metaCheck( xrowMetaDataApiOperations::canonicalUrl( 'https://brand.example.org/lamp', 'products/lamp', 'www.example.com' ) === 'https://brand.example.org/lamp',
+           'the field\'s absolute canonical address wins, as in the head' );
+metaCheck( xrowMetaDataApiOperations::canonicalUrl( 'javascript:alert(1)', 'products/lamp', 'www.example.com' ) === 'https://www.example.com/products/lamp',
+           'a field value that is no http(s) address falls back to SiteURL' );
 metaCheck( $bare['title'] === 'Home' && $bare['share']['image'] === null && $bare['license'] === null && $bare['keywords'] === array(), 'without a field: the node name, no image, no license' );
 
 echo $failures ? "FAILED: $failures\n" : "ALL PASSED\n";

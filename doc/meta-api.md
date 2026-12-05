@@ -18,7 +18,11 @@ curl -s https://www.example.com/api/content/v1/meta/pages/331
 **The same values as the head.** The share card is made by `xrowMetadataShare::forNode()`, the code of
 `design:xrowmetadata/share_head.tpl`, with the `[ShareSettings]` of xrowmetadata.ini (sources, per-class sections,
 default image); title, description and keywords come from the xrowmetadata field of the object, or the class default.
-`canonicalUrl` is the field's canonical address, else the node's address as the share card builds it.
+`canonicalUrl` is the address of the head's `<link rel="canonical">`: the field's canonical address when it is an
+absolute http(s) address, else `https://<SiteURL>/<url alias>`, with `SiteURL` from site.ini `[SiteSettings]` of the
+siteaccess. It is never built from the request's `Host` header: a client chooses that header, so a canonical address
+taken from it could be poisoned and would split one page across several host names in search engines. The Open Graph
+address (`og:url`) is a separate value, `share.url`, exactly as the share card of the head prints it.
 
 **Who.** Public: what the page shows anybody who may read it; a node the requester may not read answers 404 like an
 unknown one.

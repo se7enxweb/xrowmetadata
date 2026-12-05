@@ -12,6 +12,12 @@ Anbieter nichts.
 **Dieselben Werte wie der Seitenkopf.** Die Share-Karte erzeugt `xrowMetadataShare::forNode()`, der Code von
 `design:xrowmetadata/share_head.tpl`, mit den `[ShareSettings]` der xrowmetadata.ini; Titel, Beschreibung und
 Schlüsselwörter kommen aus dem xrowmetadata-Feld des Objekts oder der Vorgabe der Klasse.
+`canonicalUrl` ist die Adresse von `<link rel="canonical">` im Seitenkopf: die kanonische Adresse des Feldes, wenn sie
+eine absolute http(s)-Adresse ist, sonst `https://<SiteURL>/<URL-Alias>`, mit `SiteURL` aus site.ini `[SiteSettings]` des
+Siteaccess. Sie wird nie aus dem `Host`-Header der Anfrage gebildet: diesen Header wählt der Client, eine daraus
+gebildete kanonische Adresse ließe sich vergiften und würde eine Seite in Suchmaschinen auf mehrere Hostnamen
+verteilen. Die Open-Graph-Adresse (`og:url`) ist ein eigener Wert, `share.url`, genau wie die Share-Karte des
+Seitenkopfs sie ausgibt.
 
 **Wer.** Öffentlich: was die Seite jedem zeigt, der sie lesen darf; ein nicht lesbarer Knoten ergibt 404 wie ein
 unbekannter.

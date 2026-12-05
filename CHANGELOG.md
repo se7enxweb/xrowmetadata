@@ -11,6 +11,10 @@ All notable changes to xrowmetadata from 1.4.30 on. Earlier releases are describ
   (`xrowMetadataShare::forNode()`) and the license, over REST and GraphQL, on kernels with the operation catalogue. Public,
   off until a siteaccess sets `[ApiOperationSettings] EnabledSetList[]=meta`. Test:
   `tests/xrowmetadata_api_operations_test.php`.
+- Updated: `meta.page` builds `canonicalUrl` like the head's `<link rel="canonical">`: the field's canonical address, else
+  `https://<SiteURL>/<url alias>` from site.ini, never from the request's `Host` header (which a client can spoof, which
+  would poison the canonical address and split a page across host names). The `og:url` value stays `share.url`. The
+  test checks that a spoofed `Host` header leaves `canonicalUrl` unchanged.
 
 ## 1.4.32 (2026-12-02)
 
