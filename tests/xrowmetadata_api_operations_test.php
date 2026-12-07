@@ -12,12 +12,11 @@
  * @license GNU General Public License v2.0 (or any later version)
  */
 
+// The stand-in is made with eval: declared in this file, the kernel's autoload generator would map the interface to
+// this script, and a kernel without the operation catalogue would run it (and end the process) the first time code
+// asks for the interface, PHPUnit runs of other extensions included.
 if ( !interface_exists( 'expApiOperationProvider' ) )
-{
-    interface expApiOperationProvider
-    {
-    }
-}
+    eval( 'interface expApiOperationProvider {}' );
 require_once dirname( __DIR__ ) . '/classes/api/xrowmetadataapioperations.php';
 
 $failures = 0;
@@ -71,4 +70,6 @@ metaCheck( xrowMetaDataApiOperations::canonicalUrl( 'javascript:alert(1)', 'prod
 metaCheck( $bare['title'] === 'Home' && $bare['share']['image'] === null && $bare['license'] === null && $bare['keywords'] === array(), 'without a field: the node name, no image, no license' );
 
 echo $failures ? "FAILED: $failures\n" : "ALL PASSED\n";
-exit( $failures ? 1 : 0 );
+// The exit code only when this file is the script run, never when another script included it
+if ( isset( $_SERVER['SCRIPT_FILENAME'] ) && realpath( $_SERVER['SCRIPT_FILENAME'] ) === __FILE__ )
+    exit( $failures ? 1 : 0 );

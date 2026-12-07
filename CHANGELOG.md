@@ -3,6 +3,15 @@
 All notable changes to xrowmetadata from 1.4.30 on. Earlier releases are described on
 <https://github.com/se7enxweb/xrowmetadata/releases>.
 
+## 1.4.35 (2026-12-06)
+
+- Fixed: `tests/xrowmetadata_api_operations_test.php` declares its stand-in of `expApiOperationProvider` with eval, so the
+  kernel's autoload generator no longer maps the interface to the test script, and it ends the process with its exit
+  code only when it is the script run. On a kernel without the operation catalogue the first
+  `interface_exists( 'expApiOperationProvider' )` loaded the script, which ran its checks and ended the process: the
+  PHPUnit runs of other extensions stopped there without a report (cjw_newsletter's CI on every engine since 1.4.34).
+  No change to the extension's runtime code.
+
 ## 1.4.34 (2026-12-05)
 
 - Added: The feature set `meta` of the Exponential API contract (`classes/api/xrowmetadataapioperations.php`,
