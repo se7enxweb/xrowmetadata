@@ -11,7 +11,7 @@ class xrowmetadataInfo
     {
         return array(
             'Name' => "Xrow Meta Data",
-            'Version' => "1.4.35",
+            'Version' => "1.4.36",
             'Official status' => "Supported",
             'Copyright' => "Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved. Copyright (C) 1999 - 2022 xrow GmbH",
             'Author' => "xrow GmbH",

@@ -3,7 +3,7 @@
 All notable changes to xrowmetadata from 1.4.30 on. Earlier releases are described on
 <https://github.com/se7enxweb/xrowmetadata/releases>.
 
-## Unreleased
+## 1.4.36 (2026-12-08)
 
 - Added: The metadata datatype answers the state of its edit form (`xrowMetaDataFormFieldState`): the stored values,
   the editor settings of `xrowmetadata.ini`, the Open Graph image shown, the license picker's choices and the packed
