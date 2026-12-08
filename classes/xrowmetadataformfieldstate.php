@@ -12,6 +12,9 @@
  *   license       null when licenses are off; else enabled, allowed, selected, holder, year, customUrl, customTerms,
  *                 inherited, effective, info (catalogue entries or null), shown (the one the terms summary shows),
  *                 hasRetired, currentYear and choices (the picker's option groups)
+ *   scripts       the addresses of the scripts the templates load with ezscript() (packed as ezjscore packs them):
+ *                 edit (xrowmetadata_edit.js, "More options") and licensePicker (xrowmetadata_license_picker.js, only
+ *                 with licenses on); a list each, empty without ezjscore
  *
  * No secret: the field holds page meta data only.
  *
@@ -64,7 +67,32 @@ class xrowMetaDataFormFieldState
                                  'hideKeywords' => $setting( 'HideKeywords', 'disabled' ) === 'enabled' ),
             'ogImage' => self::ogImage( $meta ),
             'license' => self::license( $meta ),
+            'scripts' => self::scripts(),
         );
+    }
+
+    /**
+     * The script addresses of ezscript( array( <file> ) ) in the edit templates, as ezjscore writes them (packed).
+     *
+     * @return array
+     */
+    static function scripts()
+    {
+        $licenses = class_exists( 'xrowMetaDataLicensePicker' ) && xrowMetaDataLicensePicker::enabled();
+        return array( 'edit' => self::packed( 'xrowmetadata_edit.js' ),
+                      'licensePicker' => $licenses ? self::packed( 'xrowmetadata_license_picker.js' ) : array() );
+    }
+
+    /**
+     * @return string[]
+     */
+    static function packed( $file )
+    {
+        if ( !class_exists( 'ezjscPacker' ) )
+        {
+            return array();
+        }
+        return array_values( array_map( 'strval', (array) ezjscPacker::buildJavascriptFiles( array( $file ), 2 ) ) );
     }
 
     /**

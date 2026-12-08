@@ -13,6 +13,7 @@
  *  XS-05 - the license: null when licenses are off; else the stored values, the inherited and shown entry, and the
  *          picker's option groups with the option keys the picker prints only
  *  XS-06 - the datatype answers the state, and implements expApiFormFieldState exactly when the kernel has it
+ *  XS-08 - the scripts: the packed addresses ezscript() writes for xrowmetadata_edit.js (and the license picker)
  *  XS-07 - the state is JSON: it encodes without loss and holds no object
  *
  * Prints PASS/FAIL per check and a summary; the exit code is 1 on a failure.
@@ -113,6 +114,15 @@ $type = new xrowMetaDataType();
 xsCheck( method_exists( $type, 'apiFormFieldState' ), 'XS-06 the datatype has apiFormFieldState()' );
 xsCheck( interface_exists( 'expApiFormFieldState' ) ? $type instanceof expApiFormFieldState : get_parent_class( $type ) === 'eZDataType',
          'XS-06 it implements expApiFormFieldState on a kernel with it, and extends eZDataType directly without it' );
+
+// XS-08
+$scripts = $state['scripts'];
+$expected = class_exists( 'ezjscPacker' ) ? array_values( (array) ezjscPacker::buildJavascriptFiles( array( 'xrowmetadata_edit.js' ), 2 ) ) : array();
+xsCheck( $scripts['edit'] === $expected && ( !class_exists( 'ezjscPacker' ) || count( $scripts['edit'] ) === 1 ),
+         'XS-08 the edit script as ezscript() writes it: ' . implode( ' ', $scripts['edit'] ) );
+$tag = class_exists( 'ezjscPacker' ) ? (string) ezjscPacker::buildJavascriptTag( array( 'xrowmetadata_edit.js' ) ) : '';
+xsCheck( $tag === '' || strpos( $tag, (string) reset( $scripts['edit'] ) ) !== false, 'XS-08 the same address as the script tag of the template' );
+xsCheck( xrowMetaDataLicensePicker::enabled() ? count( $scripts['licensePicker'] ) === 1 : $scripts['licensePicker'] === array(), 'XS-08 the license picker script with licenses on only' );
 
 // XS-07
 $json = json_encode( $state );
