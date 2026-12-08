@@ -3,6 +3,15 @@
 All notable changes to xrowmetadata from 1.4.30 on. Earlier releases are described on
 <https://github.com/se7enxweb/xrowmetadata/releases>.
 
+## Unreleased
+
+- Added: The metadata datatype answers the state of its edit form (`xrowMetaDataFormFieldState`): the stored values,
+  the editor settings of `xrowmetadata.ini`, the Open Graph image shown, the license picker's choices and the packed
+  addresses of the two scripts the templates load. The kernel's
+  API operation `editorial.drafts.form` hands it to clients that draw the edit form themselves, through the interface
+  `expApiFormFieldState` (Exponential 6.0.15 and later). On a kernel without the interface the datatype extends
+  `eZDataType` as before. Tests: `tests/xrowmetadata_form_field_state_test.php`.
+
 ## 1.4.35 (2026-12-06)
 
 - Fixed: `tests/xrowmetadata_api_operations_test.php` declares its stand-in of `expApiOperationProvider` with eval, so the
