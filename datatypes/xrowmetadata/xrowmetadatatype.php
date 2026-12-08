@@ -1,6 +1,19 @@
 <?php
 
-class xrowMetaDataType extends eZDataType
+// The edit form's state for clients that draw the form themselves (the kernel's expApiFormFieldState, Exponential
+// 6.0.15 and later): on an older kernel the base is eZDataType itself and nothing asks for the state.
+if ( interface_exists( 'expApiFormFieldState' ) )
+{
+    abstract class xrowMetaDataTypeBase extends eZDataType implements expApiFormFieldState
+    {
+    }
+}
+else
+{
+    class_alias( 'eZDataType', 'xrowMetaDataTypeBase' );
+}
+
+class xrowMetaDataType extends xrowMetaDataTypeBase
 {
     const DATA_TYPE_STRING = 'xrowmetadata';
 
@@ -778,6 +791,16 @@ class xrowMetaDataType extends eZDataType
         $meta->setLicense( $array );
         return $meta;
     }
+    /**
+     * The state of the edit form (expApiFormFieldState): xrowMetaDataFormFieldState::state().
+     *
+     * @return array
+     */
+    public function apiFormFieldState( eZContentObjectAttribute $attribute )
+    {
+        return xrowMetaDataFormFieldState::state( $attribute );
+    }
+
     /*!
      Returns the content.
     */
