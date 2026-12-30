@@ -174,3 +174,9 @@ the kernel gives its help classes the attribute that way when it creates them.
 Send email to service [at] xrow [dot] de
 
 **Official status:** Officially Supported for Exponential 6.
+
+## Copyright
+
+Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+
+The copyright notices of the original authors stay valid.
